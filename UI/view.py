@@ -26,13 +26,13 @@ class View(ft.UserControl):
         #ROW with some controls
         # text field for the name
         self.txt_name = ft.TextField(
-            label="name",
+            label="compagnie minimo",
             width=200,
-            hint_text="Insert a your name"
+            hint_text="num compagnie"
         )
 
         # button for the "hello" reply
-        self.btn_hello = ft.ElevatedButton(text="Hello", on_click=self._controller.handle_hello)
+        self.btn_hello = ft.ElevatedButton(text="Analizza aereoporti", on_click=self._controller.handleAnalizza)
         row1 = ft.Row([self.txt_name, self.btn_hello],
                       alignment=ft.MainAxisAlignment.CENTER)
         self._page.controls.append(row1)
@@ -40,8 +40,18 @@ class View(ft.UserControl):
         # List View where the reply is printed
         self.txt_result = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=True)
         self._page.controls.append(self.txt_result)
-        self._page.update()
+        self.btn_connessione = ft.ElevatedButton(text="Test connessione", on_click=self._controller.handleTestConnessione)
+        self._ddAP = ft.Dropdown(label="Aeroporto di Partenza")
+        self._ddAA = ft.Dropdown(label="Aeroporto di Arrivo")
 
+        self._controller.loadFermate(self._ddAP)
+        self._controller.loadFermate(self._ddAA)
+
+
+        row2 = ft.Row([self._ddAP, self._ddAA],
+                      alignment=ft.MainAxisAlignment.CENTER)
+        self._page.controls.append(row2)
+        self._page.update()
     @property
     def controller(self):
         return self._controller
